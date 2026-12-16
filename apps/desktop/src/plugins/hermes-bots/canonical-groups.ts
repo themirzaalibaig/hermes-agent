@@ -2,6 +2,7 @@ import { host, randomUuid } from '@hermes/plugin-sdk'
 
 import { canonicalApprovalPreview } from './canonical-group-approval'
 import type { CanonicalGroupMessages } from './canonical-group-locales'
+import { GROUP_CHAT_MAX_MEMBERS } from './group-chat-limits'
 import type { GroupMember } from './types'
 
 export interface CanonicalGroupRoute {
@@ -275,7 +276,7 @@ export function canonicalGroupRoster(
   members: GroupMember[],
   peer?: (member: GroupMember) => CanonicalPeerPin | undefined
 ): { roster: CanonicalRoomMember[]; peers: CanonicalPeerSeat[] } | { problem: CanonicalRosterProblem } {
-  if (members.length < 2 || members.length > 6) {
+  if (members.length < 2 || members.length > GROUP_CHAT_MAX_MEMBERS) {
     return { problem: 'groupSize' }
   }
 

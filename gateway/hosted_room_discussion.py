@@ -29,7 +29,7 @@ from persistence.gateway.hosted_rooms import HostedTaskIdentity
 from session_rules.hosted_rooms import room_tool_name
 
 
-MAX_DISCUSSION_MEMBERS = 6
+MAX_DISCUSSION_MEMBERS = 12  # local patch (360 AI Agents): was 6
 MIN_DISCUSSION_MEMBERS = 2
 MAX_DISCUSSION_ROUNDS = 3
 MAX_DISCUSSION_MESSAGES = 10
@@ -61,7 +61,7 @@ _MEMBER_CONTROL_FRAME_RE = re.compile(
 _MEMBER_CONTROL_FRAME_RELABEL = "[member-quoted "
 _TURN_ID_RE = re.compile(
     r"^d(?P<source>[1-9][0-9]*)\.r(?P<round>0|[1-9][0-9]*)\."
-    r"p(?P<position>[0-5])\.s(?P<seen>[1-9][0-9]*)\."
+    r"p(?P<position>0|[1-9][0-9]?)\.s(?P<seen>[1-9][0-9]*)\."  # local patch: was [0-5] (6 seats)
     r"m(?P<member>[0-9a-f]{24})$")
 
 
@@ -307,7 +307,7 @@ def _validate_member(raw: Any, index: int, known_profiles: set[str]) -> Discussi
 
 
 def validate_roster(value: Any, *, local_profiles: Iterable[str]) -> tuple[DiscussionMember, ...]:
-    """Validate a frozen 2-6 member roster of profiles on this gateway."""
+    """Validate a frozen 2-12 member roster of profiles on this gateway."""
     if not isinstance(value, list):
         raise DiscussionValidationError("members must be a list")
     if not MIN_DISCUSSION_MEMBERS <= len(value) <= MAX_DISCUSSION_MEMBERS:

@@ -1,3 +1,4 @@
+import { GROUP_CHAT_MAX_MEMBERS } from './group-chat-limits'
 /**
  * Bot Mode's wording in the redesigned shell: ONLY the strings whose words differ from the base
  * bundles (`i18n.ts`), which keep `main`'s classic wording verbatim. Registered as the `redesign`
@@ -76,7 +77,7 @@ const en: BotsWording = {
       'A group chat hosted on this machine needs distinct agents with unique handles; @all and @everyone are reserved.',
     createEnded:
       'Hermes refused this group chat, so it may have been changed or removed somewhere else. Try again to start a new one.',
-    createGroupSize: 'A group chat hosted on this machine needs two to six agents.',
+    createGroupSize: `A group chat hosted on this machine needs 2 to ${GROUP_CHAT_MAX_MEMBERS} agents.`,
     createOtherConnection: 'A group chat hosted on this machine can only seat agents on this connection.',
     createRefused: 'Hermes couldn’t create this group chat.',
     createUncertain:
@@ -314,7 +315,7 @@ const ja: BotsWording = {
       'このマシンで運用されるグループチャットには、それぞれ固有のハンドルを持つ別々のエージェントが必要です。@all と @everyone は予約済みです。',
     createEnded:
       'Hermes がこのグループチャットを拒否しました。別の場所で変更または削除された可能性があります。もう一度試すと新しく作成します。',
-    createGroupSize: 'このマシンで運用されるグループチャットには 2〜6 体のエージェントが必要です。',
+    createGroupSize: `このマシンで運用されるグループチャットには 2〜${GROUP_CHAT_MAX_MEMBERS} 体のエージェントが必要です。`,
     createOtherConnection:
       'このマシンで運用されるグループチャットには、この接続上のエージェントだけを参加させられます。',
     createRefused: 'Hermes はこのグループチャットを作成できませんでした。',
@@ -553,7 +554,7 @@ const zh: BotsWording = {
     peerStartWithoutKept: '已创建新群聊，原群聊已保留。{reason} 准备好后可删除原群聊。',
     createDuplicateMember: '在此机器上托管的群聊中的智能体需要使用不同的身份和名称标识；@all 和 @everyone 为保留名称。',
     createEnded: 'Hermes 拒绝了此群聊，它可能已在其他地方被更改或移除。请重试以新建一个。',
-    createGroupSize: '在此机器上托管的群聊需要 2 到 6 个智能体。',
+    createGroupSize: `在此机器上托管的群聊需要 2 到 ${GROUP_CHAT_MAX_MEMBERS} 个智能体。`,
     createOtherConnection: '在此机器上托管的群聊只能加入此连接上的智能体。',
     createRefused: 'Hermes 无法创建此群聊。',
     createUncertain: 'Hermes 没有响应，此群聊可能已经创建。请重试以打开它，不会重复创建。',
@@ -766,7 +767,7 @@ const zhHant: BotsWording = {
     peerStartWithoutKept: '已建立新的群組聊天，原有的群組聊天也已保留。{reason} 準備好後可刪除原有的群組聊天。',
     createDuplicateMember: '在此機器上託管的群組聊天中的智慧體需要使用不同的身分和代稱；@all 與 @everyone 為保留名稱。',
     createEnded: 'Hermes 拒絕了此群組聊天，它可能已在其他地方被變更或移除。請再試一次以建立新的群組聊天。',
-    createGroupSize: '在此機器上託管的群組聊天需要 2 到 6 個智慧體。',
+    createGroupSize: `在此機器上託管的群組聊天需要 2 到 ${GROUP_CHAT_MAX_MEMBERS} 個智慧體。`,
     createOtherConnection: '在此機器上託管的群組聊天只能加入此連線上的智慧體。',
     createRefused: 'Hermes 無法建立此群組聊天。',
     createUncertain: 'Hermes 沒有回應，此群組聊天可能已經建立。請再試一次以開啟它，不會重複建立。',
@@ -978,7 +979,7 @@ const ar: BotsWording = {
       'تحتاج محادثة المجموعة المستضافة على هذا الجهاز إلى وكلاء مختلفين بمعرّفات فريدة؛ ‎@all و‎@everyone محجوزان.',
     createEnded:
       'رفض Hermes محادثة المجموعة هذه، فربما تم تغييرها أو إزالتها في مكان آخر. أعد المحاولة لبدء محادثة جديدة.',
-    createGroupSize: 'تحتاج محادثة المجموعة المستضافة على هذا الجهاز إلى ما بين اثنين وستة وكلاء.',
+    createGroupSize: `تحتاج محادثة المجموعة المستضافة على هذا الجهاز إلى ما بين 2 و${GROUP_CHAT_MAX_MEMBERS} وكلاء.`,
     createOtherConnection:
       'لا يمكن لمحادثة المجموعة المستضافة على هذا الجهاز أن تضم إلا الوكلاء الموجودة على هذا الاتصال.',
     createRefused: 'تعذّر على Hermes إنشاء محادثة المجموعة هذه.',
@@ -1149,7 +1150,7 @@ const ru: BotsWording = {
       'Для группового чата, размещённого на этом компьютере, нужны разные агенты с уникальными именами; @all и @everyone зарезервированы.',
     createEnded:
       'Hermes отклонил этот групповой чат: возможно, он был изменён или удалён в другом месте. Повторите попытку, чтобы создать новый.',
-    createGroupSize: 'В групповом чате, размещённом на этом компьютере, должно быть от двух до шести агентов.',
+    createGroupSize: `В групповом чате, размещённом на этом компьютере, должно быть от 2 до ${GROUP_CHAT_MAX_MEMBERS} агентов.`,
     createOtherConnection:
       'В групповой чат, размещённый на этом компьютере, можно добавить только агентов этого подключения.',
     createRefused: 'Hermes не смог создать этот групповой чат.',
@@ -1321,7 +1322,7 @@ const fr: BotsWording = {
       'Une discussion de groupe hébergée sur cette machine nécessite des agents distincts avec des identifiants uniques ; @all et @everyone sont réservés.',
     createEnded:
       'Hermes a refusé cette discussion de groupe : elle a peut-être été modifiée ou supprimée ailleurs. Réessayez pour en créer une nouvelle.',
-    createGroupSize: 'Une discussion de groupe hébergée sur cette machine nécessite de deux à six agents.',
+    createGroupSize: `Une discussion de groupe hébergée sur cette machine nécessite de 2 à ${GROUP_CHAT_MAX_MEMBERS} agents.`,
     createOtherConnection:
       'Une discussion de groupe hébergée sur cette machine ne peut accueillir que des agents de cette connexion.',
     createRefused: 'Hermes n’a pas pu créer cette discussion de groupe.',
@@ -1497,7 +1498,7 @@ const de: BotsWording = {
       'Ein auf diesem Rechner gehosteter Gruppenchat braucht unterschiedliche Agenten mit eindeutigen Handles; @all und @everyone sind reserviert.',
     createEnded:
       'Hermes hat diesen Gruppenchat abgelehnt. Er wurde möglicherweise an anderer Stelle geändert oder entfernt. Versuchen Sie es erneut, um einen neuen zu erstellen.',
-    createGroupSize: 'Ein auf diesem Rechner gehosteter Gruppenchat braucht zwei bis sechs Agenten.',
+    createGroupSize: `Ein auf diesem Rechner gehosteter Gruppenchat braucht 2 bis ${GROUP_CHAT_MAX_MEMBERS} Agenten.`,
     createOtherConnection:
       'Ein auf diesem Rechner gehosteter Gruppenchat kann nur Agenten dieser Verbindung aufnehmen.',
     createRefused: 'Hermes konnte diesen Gruppenchat nicht erstellen.',
@@ -1673,7 +1674,7 @@ const es: BotsWording = {
       'Un chat de grupo alojado en esta máquina necesita agentes distintos con identificadores únicos; @all y @everyone están reservados.',
     createEnded:
       'Hermes rechazó este chat de grupo; puede que se haya cambiado o eliminado en otro lugar. Inténtalo de nuevo para crear uno nuevo.',
-    createGroupSize: 'Un chat de grupo alojado en esta máquina necesita de dos a seis agentes.',
+    createGroupSize: `Un chat de grupo alojado en esta máquina necesita de 2 a ${GROUP_CHAT_MAX_MEMBERS} agentes.`,
     createOtherConnection: 'Un chat de grupo alojado en esta máquina solo puede incluir agentes de esta conexión.',
     createRefused: 'Hermes no pudo crear este chat de grupo.',
     createUncertain:

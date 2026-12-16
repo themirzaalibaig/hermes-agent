@@ -738,8 +738,9 @@ def test_incomplete_attachment_metadata_is_rejected():
 @pytest.mark.parametrize(
     ("members", "match"),
     [
-        (MEMBERS[:1], "between 2 and 6"),
-        (MEMBERS + MEMBERS + MEMBERS[:1], "between 2 and 6"),
+        (MEMBERS[:1], "between 2 and 12"),
+        ([{"member_id": f"member-p{i}", "profile": f"p{i}", "handle": f"p{i}", "display_name": f"P{i}"}
+          for i in range(13)], "between 2 and 12"),
         (
             [MEMBERS[0], {**MEMBERS[1], "profile": "research"}],
             "profiles must be unique",
